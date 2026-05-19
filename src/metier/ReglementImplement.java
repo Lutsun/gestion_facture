@@ -13,10 +13,11 @@ public class ReglementImplement implements IReglement {
     private int okay;
     private ResultSet result;
 
+    @Override
     public int addReglement(Reglement reglement) {
         String sql = "INSERT INTO reglement VALUES (null,?,?)";
         try {
-            SimpleDateFormat formatter = new SimpleDateFormat("YYYY-MM-dd");
+            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
             db.initPrepare(sql);
             db.getPs().setString(1, formatter.format(reglement.getDateReglement()));
             db.getPs().setInt(2,reglement.getFactureReglement().getIdFacture());

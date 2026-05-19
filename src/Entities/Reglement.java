@@ -23,12 +23,12 @@ public class Reglement {
         this.dateReglement = dateReglement;
     }
 
-    public Facture getFactureReglement() {
-        return factureReglement;
+    public Facture getFacture() {
+        return facture;
     }
 
-    public void setFactureReglement(Facture factureReglement) {
-        this.factureReglement = factureReglement;
+    public void setFacture(Facture facture) {
+        this.facture = facture;
     }
 }
 

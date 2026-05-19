@@ -17,7 +17,7 @@ public class FactureImplement implements IFacture {
     public int Add(Facture facture) {
         String sql = "Insert into facture values (null,?,?,?,?)";
         try {
-            SimpleDateFormat formatter = new SimpleDateFormat("YYYY-MM-dd");
+            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
             db.initPrepare(sql);
             db.getPs().setString(1,formatter.format(facture.getDateFacture()));
             db.getPs().setInt(2,facture.getConsommation());
