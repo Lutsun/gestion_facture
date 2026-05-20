@@ -32,12 +32,13 @@ public class DB {
             e.printStackTrace();
         }
     }
-    public void ExecuteSelect (){
+    public ResultSet ExecuteSelect (){
         try {
             rs = ps.executeQuery();
         } catch (Exception e){
             e.printStackTrace();
         }
+        return rs;
     }
     public int ExecuteUpdate (){
         try {

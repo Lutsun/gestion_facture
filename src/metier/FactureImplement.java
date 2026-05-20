@@ -4,6 +4,7 @@ import Entities.Facture;
 
 import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.List;
 
 public class FactureImplement implements IFacture {
@@ -32,13 +33,26 @@ public class FactureImplement implements IFacture {
 
     @Override
     public List <Facture> ListeFactures() {
-        String sql = "select * from facture";
+        List <Facture> factures = new ArrayList<Facture>();
+        String sql = "SELECT * FROM facture";
         try {
+            db.initPrepare(sql);
+            result = db.ExecuteSelect();
+            while (result.next()){
+                Facture facture = new Facture();
+                facture.setIdFacture(result.getInt(1));
+                SimpleDateFormat dateFormat = new SimpleDateFormat("YYYY-MM-dd");
+                facture.setDateFacture(dateFormat.parse(result.getString(2)));
+                facture.setConsommation(result.getInt(3));
+                facture.setPrix(result.getInt(4));
+                facture.setPaiement(result.getBoolean(5));
+                factures.add(facture);
+            }
             db.closeConnection();
         } catch (Exception e){
             e.printStackTrace();
         }
-        return List.of();
+        return factures;
     }
 
     @Override
