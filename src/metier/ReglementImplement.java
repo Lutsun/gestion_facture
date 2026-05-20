@@ -1,6 +1,5 @@
 package metier;
 
-import Entities.DB;
 import Entities.Reglement;
 
 import java.sql.ResultSet;

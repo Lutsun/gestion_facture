@@ -1,4 +1,4 @@
-package Entities;
+package metier;
 
 import java.sql.*;
 

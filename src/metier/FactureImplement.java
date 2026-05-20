@@ -1,6 +1,5 @@
 package metier;
 
-import Entities.DB;
 import Entities.Facture;
 
 import java.sql.ResultSet;
