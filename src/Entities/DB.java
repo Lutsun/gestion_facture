@@ -5,6 +5,7 @@ import java.sql.*;
 public class DB {
     // Parametre pour la connection
     private Connection conn;
+
     // Pour les requetes de type select
     private ResultSet rs ;
     private PreparedStatement ps ;
@@ -32,12 +33,13 @@ public class DB {
             e.printStackTrace();
         }
     }
-    public void ExecuteSelect (){
+    public ResultSet ExecuteSelect (){
         try {
             rs = ps.executeQuery();
         } catch (Exception e){
             e.printStackTrace();
         }
+        return rs;
     }
     public int ExecuteUpdate (){
         try {

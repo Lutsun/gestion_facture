@@ -20,7 +20,7 @@ public class ReglementImplement implements IReglement {
             SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
             db.initPrepare(sql);
             db.getPs().setString(1, formatter.format(reglement.getDateReglement()));
-            db.getPs().setInt(2,reglement.getFactureReglement().getIdFacture());
+            db.getPs().setInt(2,reglement.getFacture().getIdFacture());
             okay = db.ExecuteUpdate();
             db.closeConnection();
         } catch (Exception e) {
@@ -55,7 +55,7 @@ public class ReglementImplement implements IReglement {
             SimpleDateFormat formatter = new SimpleDateFormat("YYYY-MM-dd");
             db.initPrepare(sql);
             db.getPs().setString(1, formatter.format(reglement.getDateReglement()));
-            db.getPs().setInt(2, reglement.getFactureReglement().getIdFacture());
+            db.getPs().setInt(2, reglement.getFacture().getIdFacture());
             db.getPs().setInt(3, reglement.getIdreglement());
             okay = db.ExecuteUpdate();
             db.closeConnection();

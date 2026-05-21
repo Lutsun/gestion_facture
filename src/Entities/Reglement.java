@@ -30,6 +30,10 @@ public class Reglement {
     public void setFacture(Facture facture) {
         this.facture = facture;
     }
+
+    public Facture getFactureReglement() {
+        return getFactureReglement();
+    }
 }
 
 
